@@ -1,0 +1,67 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="FerienPlausch.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="FerienPlausch">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label
+                Text="FerienPlausch"
+                FontSize="32"
+                FontAttributes="Bold" />
+
+            <Label
+                Text="Bewerte Ferienaktivitäten für Kinder und Jugendliche."
+                FontSize="16" />
+
+            <CollectionView
+                x:Name="ActivitiesCollectionView"
+                SelectionMode="Single"
+                SelectionChanged="OnActivitySelected">
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Padding="12" Margin="0,5">
+                            <VerticalStackLayout>
+                                <Label
+                                    Text="{Binding Title}"
+                                    FontSize="20"
+                                    FontAttributes="Bold" />
+
+                                <Label
+                                    Text="{Binding Location}"
+                                    FontSize="14" />
+
+                                <Label
+                                    Text="{Binding Category}"
+                                    FontSize="14" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <BoxView HeightRequest="1" />
+
+            <Label
+                Text="Ausgewählte Aktivität"
+                FontSize="22"
+                FontAttributes="Bold" />
+
+            <Label
+                x:Name="SelectedTitleLabel"
+                Text="Noch nichts ausgewählt."
+                FontSize="18"
+                FontAttributes="Bold" />
+
+            <Label x:Name="SelectedLocationLabel" />
+            <Label x:Name="SelectedAgeLabel" />
+            <Label x:Name="SelectedDescriptionLabel" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
