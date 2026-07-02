@@ -1,7 +1,7 @@
 ﻿using Android.App;
 using Android.Runtime;
 
-namespace FerienPlausch
+namespace NavigationTesting
 {
     [Application]
     public class MainApplication : MauiApplication

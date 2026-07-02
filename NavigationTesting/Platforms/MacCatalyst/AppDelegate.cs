@@ -1,6 +1,6 @@
 ﻿using Foundation;
 
-namespace FerienPlausch
+namespace NavigationTesting
 {
     [Register("AppDelegate")]
     public class AppDelegate : MauiUIApplicationDelegate

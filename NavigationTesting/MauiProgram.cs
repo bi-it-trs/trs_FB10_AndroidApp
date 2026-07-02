@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 
-namespace FerienPlausch
+namespace NavigationTesting
 {
     public static class MauiProgram
     {

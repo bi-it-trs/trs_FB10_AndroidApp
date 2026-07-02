@@ -1,7 +1,7 @@
 ﻿using ObjCRuntime;
 using UIKit;
 
-namespace FerienPlausch
+namespace NavigationTesting
 {
     public class Program
     {

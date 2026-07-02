@@ -60,6 +60,9 @@
             <Label x:Name="SelectedLocationLabel" />
             <Label x:Name="SelectedAgeLabel" />
             <Label x:Name="SelectedDescriptionLabel" />
+            <Button
+                Text="Json anzeigen"
+                Clicked="OnShowJsonClicked" />
 
         </VerticalStackLayout>
     </ScrollView>

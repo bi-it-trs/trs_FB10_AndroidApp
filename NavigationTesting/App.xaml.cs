@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 
-namespace FerienPlausch
+namespace NavigationTesting
 {
     public partial class App : Application
     {

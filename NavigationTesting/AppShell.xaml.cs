@@ -1,4 +1,4 @@
-﻿namespace FerienPlausch
+﻿namespace NavigationTesting
 {
     public partial class AppShell : Shell
     {
