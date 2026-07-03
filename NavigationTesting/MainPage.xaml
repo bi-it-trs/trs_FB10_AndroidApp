@@ -30,6 +30,15 @@
                 SemanticProperties.Hint="Counts the number of times you click"
                 Clicked="OnCounterClicked"
                 HorizontalOptions="Fill" />
+            <Button
+                x:Name="Page1Btn"
+                Text="Page 1"
+                Clicked="OnPage1Clicked"/>
+            <Button
+                x:Name="Page2Btn"
+                Text="Page 2"
+                Clicked="OnPage2Clicked"/>
+            
         </VerticalStackLayout>
     </ScrollView>
 

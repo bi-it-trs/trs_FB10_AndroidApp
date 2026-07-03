@@ -6,4 +6,12 @@ public partial class Page2 : ContentPage
 	{
 		InitializeComponent();
 	}
+	private async void OnPage1Clicked(object? sender, EventArgs e)
+	{
+		await NavigationHelper.GoToPage1();
+	}
+	private async void OnMainPageClicked(object? sender, EventArgs e)
+	{
+		await NavigationHelper.GoToMainPage();
+	}
 }

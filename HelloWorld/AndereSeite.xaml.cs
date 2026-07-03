@@ -19,4 +19,8 @@ public partial class AndereSeite : ContentPage
 	{
 		await Shell.Current.GoToAsync("..");
 	}
+    public static async Task GoToWeitereSeite()
+    {
+        await Shell.Current.GoToAsync("//WeitereSeite");
+    }
 }

@@ -20,5 +20,14 @@
 
             SemanticScreenReader.Announce(CounterBtn.Text);
         }
+        private async void OnPage1Clicked(object? sender, EventArgs e)
+        {
+            await NavigationHelper.GoToPage1();
+        }
+        private async void OnPage2Clicked(object? sender, EventArgs e)
+        {
+            await NavigationHelper.GoToPage2();
+        }
+
     }
 }
