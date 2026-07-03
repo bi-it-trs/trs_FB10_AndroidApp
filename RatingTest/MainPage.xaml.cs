@@ -1,24 +1,101 @@
-﻿namespace RatingTest
+﻿using System.Text.Json;
+
+namespace RatingTest;
+
+public partial class MainPage : ContentPage
 {
-    public partial class MainPage : ContentPage
+    private readonly string ratingsFilePath;
+
+    public MainPage()
     {
-        int count = 0;
+        InitializeComponent();
 
-        public MainPage()
+        ratingsFilePath = Path.Combine(FileSystem.Current.AppDataDirectory, "ratings.json");
+
+        RatingPicker.ItemsSource = new List<int> { 1, 2, 3, 4, 5 };
+        RatingPicker.SelectedIndex = 4;
+    }
+    public class RatingEntry
+    {
+        public string CourseName { get; set; } = "";
+        public int Stars { get; set; }
+        public string Comment { get; set; } = "";
+        public DateTime CreatedAt { get; set; }
+    }
+    private async void OnSaveRatingClicked(object sender, EventArgs e)
+    {
+        string courseName = CourseNameEntry.Text?.Trim() ?? "";
+        string comment = CommentEditor.Text?.Trim() ?? "";
+
+        if (string.IsNullOrWhiteSpace(courseName))
         {
-            InitializeComponent();
+            await DisplayAlertAsync("Fehler", "Bitte Kursname eingeben.", "OK");
+            return;
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
+        if (RatingPicker.SelectedItem == null)
         {
-            count++;
-
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            await DisplayAlertAsync("Fehler", "Bitte Rating auswählen.", "OK");
+            return;
         }
+
+        int stars = (int)RatingPicker.SelectedItem;
+
+        RatingEntry newRating = new RatingEntry
+        {
+            CourseName = courseName,
+            Stars = stars,
+            Comment = comment,
+            CreatedAt = DateTime.Now
+        };
+
+        List<RatingEntry> ratings = await LoadRatingsAsync();
+
+        ratings.Add(newRating);
+
+        await SaveRatingsAsync(ratings);
+
+        StatusLabel.Text = $"Gespeichert: {courseName} mit {stars} Sternen.";
+
+        CourseNameEntry.Text = "";
+        CommentEditor.Text = "";
+        RatingPicker.SelectedIndex = 4;
+    }
+
+    private async Task<List<RatingEntry>> LoadRatingsAsync()
+    {
+        if (!File.Exists(ratingsFilePath))
+        {
+            return new List<RatingEntry>();
+        }
+
+        string json = await File.ReadAllTextAsync(ratingsFilePath);
+
+        if (string.IsNullOrWhiteSpace(json))
+        {
+            return new List<RatingEntry>();
+        }
+
+        List<RatingEntry>? ratings = JsonSerializer.Deserialize<List<RatingEntry>>(json);
+
+        return ratings ?? new List<RatingEntry>();
+    }
+
+    private async Task SaveRatingsAsync(List<RatingEntry> ratings)
+    {
+        JsonSerializerOptions options = new JsonSerializerOptions
+        {
+            WriteIndented = true
+        };
+
+        string json = JsonSerializer.Serialize(ratings, options);
+
+        await File.WriteAllTextAsync(ratingsFilePath, json);
+    }
+
+    private async void OnShowFilePathClicked(object sender, EventArgs e)
+    {
+        await DisplayAlertAsync("JSON-Datei", ratingsFilePath, "OK");
     }
 }
+
